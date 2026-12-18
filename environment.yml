@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Wuhan University, Binglin Hao. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Python-only Conda base; install CUDA-specific PyTorch and Python packages
+# using the commands in ENVIRONMENT.md.
+name: daformer
+channels:
+  - defaults
+dependencies:
+  - python=3.10.20
+  - pip
