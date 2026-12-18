@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Python-only Conda base; install CUDA-specific PyTorch and Python packages
 # using the commands in ENVIRONMENT.md.
-name: daformer
+name: spatial
 channels:
   - defaults
 dependencies:

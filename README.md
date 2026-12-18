@@ -2,7 +2,7 @@
 
 **by Binglin Hao and Huajun Liu** *(School of Computer Science, Wuhan University)*
 
-**[[NeurIPS 2026 Paper]](<PAPER_LINK>)**
+**[[NeurIPS 2026 Paper]](https://openreview.net/pdf?id=N19qO7k1Lr)**
 
 ## Overview
 
@@ -34,16 +34,16 @@ If you find this project useful in your research, please consider citing:
 
 Results are reported in mIoU (%) on the Cityscapes validation set (19 classes for GTA→Cityscapes; 16 common classes for Synthia→Cityscapes).
 
-| Method | Depth | GTA→CS (Val.) | Synthia→CS (Val., 16 cls) |
-| :--- | :---: | :---: | :---: |
-| CorDA (ICCV 2021) | ✓ | 56.6 | 55.0 |
-| CoPT (ECCV 2024) | - | 76.1 | 67.4 |
-| DAFormer (CVPR 2022) | - | 68.3 | 60.9 |
-| **DAFormer w/ Ours** | ✓ | **70.1** (+1.8) | **62.5** (+1.6) |
-| HRDA (ECCV 2022) | - | 73.8 | 65.8 |
-| **HRDA w/ Ours** | ✓ | **75.2** (+1.4) | **67.7** (+1.9) |
-| MIC (CVPR 2023) | - | 75.9 | 67.3 |
-| **MIC w/ Ours** | ✓ | **77.2** (+1.3) | **68.4** (+1.1) |
+| Method | Venue | Depth | GTA→CS (Val.) | Synthia→CS (Val., 16 cls) |
+| :--- | :---: | :---: | :---: | :---: |
+| CorDA | ICCV 2021 | ✓ | 56.6 | 55.0 |
+| CoPT | ECCV 2024 | - | 76.1 | 67.4 |
+| DAFormer | CVPR 2022 | - | 68.3 | 60.9 |
+| **DAFormer w/ Spatial** | Ours | ✓ | **70.1** (+1.8) | **62.5** (+1.6) |
+| HRDA | ECCV 2022 | - | 73.8 | 65.8 |
+| **HRDA w/ Spatial** | Ours | ✓ | **75.2** (+1.4) | **67.7** (+1.9) |
+| MIC | CVPR 2023 | - | 75.9 | 67.3 |
+| **MIC w/ Spatial** | Ours | ✓ | **77.2** (+1.3) | **68.4** (+1.1) |
 
 ## Environment Setup
 
@@ -51,7 +51,7 @@ This project uses Python 3.10.20, PyTorch 2.11.0+cu128, and MMCV 1.3.16 (documen
 
 ```shell
 conda env create -f environment.yml
-conda activate daformer
+conda activate spatial
 python -m pip install pip==24.3.1 setuptools==69.5.1 wheel==0.47.0
 python -m pip install torch==2.11.0 torchvision==0.26.0 \
   --index-url https://download.pytorch.org/whl/cu128
@@ -78,7 +78,7 @@ Configs read datasets relative to `data/` from the repository root (for example,
 - **Cityscapes:** Download `leftImg8bit_trainvaltest.zip` and `gt_trainvaltest.zip` from [here](https://www.cityscapes-dataset.com/downloads/) and extract them to `data/cityscapes`.
 - **GTA:** Download all image and label packages from [here](https://download.visinf.tu-darmstadt.de/data/from_games/) and extract them to `data/gta`.
 - **Synthia:** Download `SYNTHIA-RAND-CITYSCAPES` from [here](http://synthia-dataset.net/downloads/) and extract it to `data/synthia`.
-- **Depth Maps (Depth Anything V2):** Download our pre-generated depth archive `depth_any.zip` from [Google Drive](<GOOGLE_DRIVE_DEPTH_LINK>) and extract it directly into `data/`:
+- **Depth Maps (Depth Anything V2):** Download our pre-generated depth archive `depth_any.zip` from [Google Drive](https://drive.google.com/file/d/1NOOp1ag3u0GPk5-1t9yO2KMLfVcNuXMz/view?usp=drive_link) and extract it directly into `data/`:
 
 ```shell
 unzip depth_any.zip -d data/
@@ -125,18 +125,18 @@ python tools/convert_datasets/synthia.py data/synthia --nproc 8
 
 ### Pretrained Backbone & GTA Auxiliary Weights
 
-Download the pretrained backbone and the **two GTA-trained auxiliary segmentation models** from [Google Drive](<GOOGLE_DRIVE_PRETRAINED_LINK>) and place them in `pretrained/` (see [`pretrained/README.md`](pretrained/README.md)):
+Download the pretrained backbone and the **two GTA-trained auxiliary segmentation models** from Google Drive and place them in `pretrained/` (see [`pretrained/README.md`](pretrained/README.md)):
 
-- `pretrained/mit_b5.pth`: ImageNet-pretrained SegFormer MiT-B5 backbone.
-- `pretrained/gta_concentration_aux_512.pth`: Frozen 1-channel concentration auxiliary network trained on GTA.
-- `pretrained/gta_direction_aux_512.pth`: Frozen 3-channel direction auxiliary network trained on GTA.
+- [`pretrained/mit_b5.pth`](https://drive.google.com/file/d/11gfmr9L5benizv9e3d9DH6B5RASpscuN/view?usp=drive_link): ImageNet-pretrained SegFormer MiT-B5 backbone.
+- [`pretrained/gta_concentration_aux_512.pth`](https://drive.google.com/file/d/1mrPrQ3JE_b0RhS84mVB_sO6hgLwabz01/view?usp=drive_link): Frozen 1-channel concentration auxiliary network trained on GTA.
+- [`pretrained/gta_direction_aux_512.pth`](https://drive.google.com/file/d/1NWMv7cl9PcFrfHJUtseSpM7zVn97v0jz/view?usp=drive_link): Frozen 3-channel direction auxiliary network trained on GTA.
 
 ### Trained Segmentation Checkpoints
 
 Below we provide trained **MIC + Spatial** checkpoints on Google Drive (inference-only weights containing only the main segmentation network):
 
-- [MIC + Spatial for GTA→Cityscapes (`gta2cs_mic_spatial.pth`)](<GOOGLE_DRIVE_G2C_MIC_CKPT_LINK>) — **77.38 mIoU** (19 classes)
-- [MIC + Spatial for Synthia→Cityscapes (`synthia2cs_mic_spatial.pth`)](<GOOGLE_DRIVE_S2C_MIC_CKPT_LINK>) — **68.40 mIoU** (16 classes; `57.60` raw 19-class mIoU)
+- [MIC + Spatial for GTA→Cityscapes (`gta2cs_mic_spatial.pth`)](https://drive.google.com/file/d/1j4f_yhgTFrGOeO1DJqNRkTQhEdgl6rN8/view?usp=drive_link)
+- [MIC + Spatial for Synthia→Cityscapes (`synthia2cs_mic_spatial.pth`)](https://drive.google.com/file/d/19gu7vekWS9ACfHSBpEscmr9OyAKFzgFk/view?usp=drive_link)
 
 ## Testing & Predictions
 

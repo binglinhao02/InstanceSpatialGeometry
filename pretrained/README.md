@@ -1,28 +1,25 @@
 # Pretrained Weights
 
-This code-only repository does not bundle model checkpoints. Download the
-pretrained weights from Google Drive (`<GOOGLE_DRIVE_PRETRAINED_LINK>`) and
-place them in this directory with the following exact filenames:
+This repository does not bundle model checkpoints. Download the pretrained
+weights from Google Drive and place them in this directory with the following
+filenames:
+
+- [`mit_b5.pth`](https://drive.google.com/file/d/11gfmr9L5benizv9e3d9DH6B5RASpscuN/view?usp=drive_link): ImageNet-pretrained SegFormer MiT-B5 backbone.
+- [`gta_concentration_aux_512.pth`](https://drive.google.com/file/d/1mrPrQ3JE_b0RhS84mVB_sO6hgLwabz01/view?usp=drive_link): Frozen 1-channel concentration auxiliary network trained on GTA.
+- [`gta_direction_aux_512.pth`](https://drive.google.com/file/d/1NWMv7cl9PcFrfHJUtseSpM7zVn97v0jz/view?usp=drive_link): Frozen 3-channel direction auxiliary network trained on GTA.
 
 ```text
 pretrained/
-├── mit_b5.pth                     # ImageNet-pretrained SegFormer MiT-B5 backbone
-├── gta_concentration_aux_512.pth  # Frozen 1-channel concentration auxiliary (GTA)
-└── gta_direction_aux_512.pth      # Frozen 3-channel direction auxiliary (GTA)
+├── mit_b5.pth
+├── gta_concentration_aux_512.pth
+└── gta_direction_aux_512.pth
 ```
 
 ## Notes
 
-- **Baseline UDA training** (`configs/baseline/`) requires only `mit_b5.pth`.
+- **Baseline UDA training** (`configs/baseline/`) requires `mit_b5.pth`.
 - **Spatial UDA training** (`configs/spatial/`) requires `mit_b5.pth` plus the
-  two frozen geometry auxiliary checkpoints. This release currently provides
-  only the **two GTA-trained auxiliary models** (`gta_concentration_aux_512.pth`
-  and `gta_direction_aux_512.pth`); SYNTHIA Spatial configs inherit them as
-  defaults unless overridden via `uda.concentration_auxiliary_checkpoint` and
-  `uda.direction_auxiliary_checkpoint`.
+  two GTA geometry auxiliary models (`gta_concentration_aux_512.pth` and
+  `gta_direction_aux_512.pth`).
 - **Evaluation (`test.sh` / `tools/test.py`)** requires only the trained
-  segmentation checkpoint; auxiliary models are training-only and are never
-  invoked at inference time.
-- To train the two GTA geometry auxiliary models from scratch, see
-  `configs/auxiliary/` (`gta_concentration.py` and `gta_direction.py`) and the
-  root [`README.md`](../README.md).
+  segmentation checkpoint.
